@@ -260,7 +260,7 @@ export default async function KitPage({ params }: { params: Promise<Params> }) {
       {/* Footer */}
       <footer className="bg-red-800 text-white py-8 px-4 mt-16">
         <div className="container mx-auto text-center">
-          <p>&copy; {new Date().getFullYear()} PoojaStore. All rights reserved.</p>
+          <p>&copy; 2026 PoojaStore. All rights reserved.</p>
           <p className="text-sm text-red-200 mt-2">
             Serving Hyderabad with devotion - 2 PM same-day cutoff
           </p>
