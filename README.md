@@ -260,14 +260,15 @@ Each phase must be completed and verified before the next begins. No implementat
 
 ## 📚 Documentation
 
-| File                             | Description                                           |
-| -------------------------------- | ----------------------------------------------------- |
-| `CLAUDE.md`                      | Project instructions for AI assistants                |
-| `docs/PROJECT_SPEC.md`           | Original product specification (historical reference) |
-| `docs/DEVELOPMENT_WORKFLOW.md`   | Development process guidelines                        |
-| `docs/PRODUCT_REQUIREMENTS.md`   | Business requirements, personas, workflows, security  |
-| `docs/IMPLEMENTATION_ROADMAP.md` | 10-phase master implementation roadmap                |
-| `MIGRATION_EXECUTION_REPORT.md`  | Phase 2 execution and verification report             |
+| File                                                  | Description                                                                                                    |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `CLAUDE.md`                                           | Project instructions for AI assistants                                                                         |
+| `docs/PROJECT_SPEC.md`                                | Original product specification (historical reference)                                                          |
+| `docs/DEVELOPMENT_WORKFLOW.md`                        | Development process guidelines                                                                                 |
+| `docs/PRODUCT_REQUIREMENTS.md`                        | Business requirements, personas, workflows, security                                                           |
+| `docs/IMPLEMENTATION_ROADMAP.md`                      | 10-phase master implementation roadmap                                                                         |
+| `docs/archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md` | Archived original Phase 3 backend plan (superseded; reference for API contracts, Zod schemas, security design) |
+| `MIGRATION_EXECUTION_REPORT.md`                       | Phase 2 execution and verification report                                                                      |
 
 ---
 

@@ -1,6 +1,6 @@
 # PoojaStore – Master Implementation Roadmap
 
-**Supersedes:** `PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md` (untracked, not committed)
+**Supersedes:** `docs/archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md` (archived 2026-11-30; see its archive banner for mapping details)
 **Effective from:** 2026-11-30
 **Branch:** `feat/product-direction-revision`
 
@@ -113,6 +113,8 @@ The chosen visual style combines:
 - [ ] Integration: auth API routes, RLS enforcement
 - [ ] E2E: register → login → view orders; guest → claim flow
 
+> **Implementation reference:** Guest order token design (256-bit entropy, SHA-256 hash, 7-day expiry, 5 max attempts, claim flow) is specified in [`docs/PRODUCT_REQUIREMENTS.md`](../PRODUCT_REQUIREMENTS.md#guest-order-token-design) and the original Phase 3 backend plan archived at [`docs/archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md`](archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md) (§4, §5.2).
+
 ---
 
 ## Phase 5 – Admin Dashboard
@@ -222,6 +224,8 @@ created → pending_payment → paid → confirmed → shipped → delivered
 - [ ] Integration: all API routes
 - [ ] E2E: full order lifecycle (guest and authenticated)
 
+> **Implementation reference:** Detailed API endpoint contracts (request/response JSON), Zod schema definitions, and security design (credential management, Supabase access model, price integrity, data exposure rules) from the original Phase 3 backend plan are archived at [`docs/archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md`](archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md) (§3, §4, §5) and remain the implementation reference for this phase. The testing strategy (§7) and 6-sub-phase timeline (§6) also inform Phase 6 execution.
+
 ---
 
 ## Phase 7 – Cart, Checkout & Payment
@@ -264,6 +268,8 @@ created → pending_payment → paid → confirmed → shipped → delivered
 | Webhook signature verification tested | ❌ Not done       |
 
 > **Razorpay is modular.** The payment service layer is designed so that swapping in live credentials or a different PSP does not require restructuring. No live Razorpay configuration exists yet; integration is deferred.
+>
+> **Implementation reference:** Detailed Razorpay integration design (create-order endpoint, signature verification, webhook handler, idempotency, HMAC-SHA256 timing-safe comparison, retry flow, reservation cancel on failure) from the original Phase 3 backend plan is archived at [`docs/archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md`](archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md) (§3.4, §5.3, §7) and remains the implementation reference for this phase.
 
 ### Database Changes
 
