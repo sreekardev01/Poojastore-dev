@@ -1,34 +1,59 @@
-# PoojaStore - Pooja Kit E-commerce for Hyderabad
+# PoojaStore – Pooja Kit E-commerce for Hyderabad
 
-A production-ready e-commerce platform for curated pooja kits, built for the Hyderabad market with multi-language support (English, Telugu, Hindi), same-day delivery, and Razorpay payment integration.
+A production-ready e-commerce platform for curated pooja kits, built for the Hyderabad market with customer authentication, an admin dashboard, multi-language support (English, Telugu, Hindi), same-day delivery, and Razorpay payment integration.
 
-## 🏪 Project Overview
+## Project Status
 
-PoojaStore sells **curated pooja kits only** - each kit represents a named pooja (Daily Puja, Satyanarayana Vratam, Ganesh Chaturthi, Diwali Puja) with all included items and exact quantities displayed upfront.
+| Phase | Area                                        | Status            |
+| ----- | ------------------------------------------- | ----------------- |
+| 1     | Frontend Foundation (homepage, kit pages)   | ✅ Complete       |
+| 2     | Database Foundation (6 Supabase migrations) | ✅ Complete       |
+| 3     | Design Direction & Visual Identity          | 📋 Planned – next |
+| 4     | Customer Authentication                     | 📋 Planned        |
+| 5     | Admin Dashboard                             | 📋 Planned        |
+| 6     | Backend API & Order Lifecycle               | 📋 Planned        |
+| 7     | Cart, Checkout & Payment                    | 📋 Planned        |
+| 8     | Notifications & Order Tracking              | 📋 Planned        |
+| 9     | Testing & Hardening                         | 📋 Planned        |
+| 10    | Hyderabad Launch                            | 📋 Planned        |
 
-### Key Features
+> Phase 1 and Phase 2 are fully implemented. Phase 3 (design) is the next step — no backend development begins until the visual direction is approved.
 
-- **Multi-language**: English, Telugu (తెలుగు), Hindi (हिंदी)
-- **Guest Checkout**: Mandatory - no account required
-- **Hyderabad Delivery**: 100+ pincodes covered, 2 PM same-day cutoff
-- **Delivery Slots**: Morning (9-12), Afternoon (12-3), Evening (3-6)
-- **Payment**: Razorpay integration with server-side verification
-- **Atomic Reservations**: Concurrency-safe delivery slot booking
+---
+
+## 🏪 Product Overview
+
+PoojaStore sells **curated pooja kits only** — each kit represents a named pooja (Daily Puja, Satyanarayana Vratam, Ganesh Chaturthi, Diwali Puja) with all included items and exact quantities displayed upfront.
+
+### Core Capabilities
+
+| Capability          | Description                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------- |
+| Customer accounts   | Supabase Auth (email/password); no mobile OTP                                                       |
+| Guest checkout      | No account required; orders secured via high-entropy access token                                   |
+| Guest order claim   | After registering, customers can claim past guest orders                                            |
+| Admin dashboard     | 9 modules: Analytics, Products, Orders, Customers, Payments, Delivery, Inventory, Reports, Settings |
+| Multi-language      | English, Telugu (తెలుగు), Hindi (हिंदी)                                                               |
+| Hyderabad delivery  | 100 pincodes, 2 PM same-day cutoff, 3 delivery slots                                                |
+| Payment             | Razorpay (integration deferred until account is live)                                               |
+| Atomic reservations | Concurrency-safe slot booking via SECURITY DEFINER RPCs                                             |
+| Admin roles         | Dedicated admin user verified server-side; not via UI hiding                                        |
 
 ---
 
 ## 🛠 Tech Stack
 
-| Layer      | Technology                                    |
-| ---------- | --------------------------------------------- |
-| Framework  | Next.js 16 (App Router) + TypeScript (strict) |
-| Styling    | Tailwind CSS                                  |
-| Database   | Supabase (PostgreSQL 17)                      |
-| Auth       | Supabase Auth (server-side only)              |
-| Payments   | Razorpay                                      |
-| Hosting    | Vercel                                        |
-| Testing    | Vitest (unit), Playwright (E2E)               |
-| Validation | Zod                                           |
+| Layer      | Technology                                          |
+| ---------- | --------------------------------------------------- |
+| Framework  | Next.js 16 (App Router) + TypeScript (strict)       |
+| Styling    | Tailwind CSS 4                                      |
+| Database   | Supabase (PostgreSQL 17)                            |
+| Auth       | Supabase Auth (email/password)                      |
+| Admin      | Supabase Auth + role-based access (server-side RLS) |
+| Payments   | Razorpay (modular, not yet live)                    |
+| Hosting    | Vercel                                              |
+| Testing    | Vitest (unit), Playwright (E2E)                     |
+| Validation | Zod                                                 |
 
 ---
 
@@ -37,7 +62,7 @@ PoojaStore sells **curated pooja kits only** - each kit represents a named pooja
 ```
 poojastore/
 ├── supabase/
-│   └── migrations/          # Database migrations (6 files)
+│   └── migrations/          # 6 executed migrations (core, orders, RLS, triggers, RPC, seed)
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx         # Homepage with hero, catalogue, features
@@ -51,59 +76,58 @@ poojastore/
 │   │   ├── supabase/        # Supabase client (SSR)
 │   │   └── utils/           # Shared utilities
 │   └── types/               # TypeScript types
+├── docs/
+│   ├── PROJECT_SPEC.md      # Original product specification
+│   ├── DEVELOPMENT_WORKFLOW.md
+│   ├── PRODUCT_REQUIREMENTS.md      # Business requirements, personas, workflows
+│   └── IMPLEMENTATION_ROADMAP.md    # 10-phase master roadmap (Phases 3–10)
 ├── e2e/                     # Playwright E2E tests
 ├── public/                  # Static assets
-├── .env.example             # Environment template
+├── .env.example
 ├── package.json
-├── tsconfig.json
-└── tailwind.config.ts
+└── tsconfig.json
 ```
 
 ---
 
-## 🗄 Database Schema (Phase 2)
+## 🗄 Database Schema (Phase 2 – Implemented)
 
-### Migrations (in execution order)
+### Migrations
 
-| #   | Migration                                   | Description                                                                                                             |
-| --- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 1   | `20240101000001_create_core_tables.sql`     | Core catalog: `pooja_kits`, `kit_items`, `delivery_pincodes`, `delivery_slots`, `delivery_slot_inventory`               |
-| 2   | `20240101000002_create_orders_tables.sql`   | Orders & payments: `orders`, `order_items`, `payments`, `payment_webhook_events`, `delivery_reservations`               |
-| 3   | `20240101000003_create_rls_policies.sql`    | Row Level Security - public read for catalog, no public write, all mutations via service_role                           |
-| 4   | `20240101000004_create_triggers.sql`        | `updated_at` triggers on `pooja_kits`, `orders`, `delivery_slot_inventory`                                              |
-| 5   | `20240101000005_create_reservation_rpc.sql` | Atomic RPCs: `reserve_delivery_slot`, `confirm_reservation`, `cancel_reservation` (SECURITY DEFINER, service_role only) |
-| 6   | `20240101000006_seed_data.sql`              | 4 kits, 54 items, 3 slots, 100 Hyderabad pincodes                                                                       |
+| #   | Migration                                   | Description                                                                                                |
+| --- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 1   | `20240101000001_create_core_tables.sql`     | `pooja_kits`, `kit_items`, `delivery_pincodes`, `delivery_slots`, `delivery_slot_inventory`                |
+| 2   | `20240101000002_create_orders_tables.sql`   | `orders`, `order_items`, `payments`, `payment_webhook_events`, `delivery_reservations`                     |
+| 3   | `20240101000003_create_rls_policies.sql`    | 30 RLS policies: public read for active catalog, no public write                                           |
+| 4   | `20240101000004_create_triggers.sql`        | `updated_at` triggers on `pooja_kits`, `orders`, `delivery_slot_inventory`                                 |
+| 5   | `20240101000005_create_reservation_rpc.sql` | `reserve_delivery_slot`, `confirm_reservation`, `cancel_reservation` (SECURITY DEFINER, service_role only) |
+| 6   | `20240101000006_seed_data.sql`              | 4 kits, 54 items, 3 slots, 100 Hyderabad pincodes                                                          |
 
-### Key Tables
+### Schema Changes Planned (Phase 4 Auth / Phase 5 Admin)
 
-**Catalog (Public Read)**
+New migrations will be written for Phase 4 and Phase 5; they will **not** modify existing migrations.
 
-- `pooja_kits` - Kit metadata (slug, names, descriptions, prices, images)
-- `kit_items` - Items per kit with quantities & units (trilingual)
-- `delivery_pincodes` - 100 Hyderabad pincodes with area names
-- `delivery_slots` - 3 delivery windows with 14:00 cutoff
-- `delivery_slot_inventory` - Capacity tracking per slot/date
-
-**Orders (No Public Access)**
-
-- `orders` - Customer info, delivery details, pricing, status
-- `order_items` - Historical snapshots (JSONB) of kit contents at purchase
-- `payments` - Multiple attempts per order, Razorpay IDs
-- `payment_webhook_events` - Idempotent webhook processing (razorpay_event_id UNIQUE)
-- `delivery_reservations` - Atomic slot reservations with expiry
+| Change                                                              | Phase |
+| ------------------------------------------------------------------- | ----- |
+| `customer_profiles` table linked to Supabase Auth `auth.users`      | 4     |
+| `user_id` column on `orders` (nullable for guest orders)            | 4     |
+| `guest_order_access_tokens` table (high-entropy expiring tokens)    | 4     |
+| Admin role tracking (`admin_users` table or `profiles.role` column) | 5     |
+| Revised RLS policies for authenticated user order access            | 4     |
+| Admin-only RLS policies on all catalog/order/payment tables         | 5     |
 
 ---
 
 ## 🔒 Security Architecture
 
-### Row Level Security (RLS)
+### RLS Model
 
 - **Catalog tables**: Public SELECT on active/serviceable rows only
-- **Order/Payment tables**: No public access (USING false)
-- **All writes**: Via `service_role` only (bypasses RLS)
-- **No authenticated policies**: Eliminates attack surface from compromised tokens
+- **Order/payment tables**: No public access; owner access via `user_id` match; admin access via dedicated admin role
+- **All catalog mutations**: Via `service_role` only (bypasses RLS)
+- **No mobile OTP**: Supabase Auth uses email/password only
 
-### RPC Functions (Migration 5)
+### RPC Functions
 
 ```sql
 -- All three functions:
@@ -113,15 +137,38 @@ REVOKE ALL FROM PUBLIC
 GRANT EXECUTE TO service_role
 ```
 
-- `reserve_delivery_slot()` - Atomic: expire old → lock inventory → check capacity → reserve
-- `confirm_reservation()` - Payment success → mark confirmed
-- `cancel_reservation()` - Payment failure → release capacity exactly once
+### Guest Order Security
+
+- Guest orders are accessed via a **high-entropy, expiring access token** stored in `guest_order_access_tokens`
+- The token is delivered once (on order confirmation page/email) and cannot be enumerated
+- Order number alone is **not** sufficient to access an order
+- After registration, a guest order can be claimed via `claim_token`
+
+### Admin Authorization
+
+- Admin access is verified **server-side** via a dedicated admin role, not by hiding UI elements
+- All admin API routes check the user's role before returning data
+- RLS policies grant admin access to catalog and order/payment tables only to users with the `admin` role
+- The `admin` role is assigned via a controlled process (manual Supabase Auth update or a dedicated service), not via a public sign-up flow
 
 ### Payment Security
 
-- Server-side Razorpay signature verification
+- Razorpay signatures verified server-side before order state changes
 - Idempotent webhook processing via `payment_webhook_events.razorpay_event_id UNIQUE`
 - No secrets in frontend code
+- Razorpay is **not yet live** — no live credentials exist; integration is modular and documented
+
+---
+
+## 🎨 Design Direction
+
+The visual identity is being finalized before Phase 3 implementation. The chosen direction combines:
+
+1. **Premium Spiritual Luxury** – warm golds, deep maroon, serif display typography, generous whitespace
+2. **Modern Indian Minimalist** – clean layouts, muted palette, structured grids
+3. **Subtle Traditional Heritage** – minimal decorative elements (temple architecture motifs, rangoli-inspired patterns used sparingly)
+
+Design must be approved before implementation of Phase 3 (Design) begins.
 
 ---
 
@@ -130,9 +177,9 @@ GRANT EXECUTE TO service_role
 ### Prerequisites
 
 - Node.js 20+
-- pnpm (recommended) or npm
+- npm or pnpm
 - Supabase CLI (for local development)
-- Razorpay account (for payments)
+- No Razorpay account required yet (integration is modular and deferred)
 
 ### Installation
 
@@ -142,32 +189,30 @@ git clone https://github.com/sreekardev01/Poojastore-dev.git
 cd Poojastore-dev
 
 # Install dependencies
-pnpm install
+npm install
 
 # Copy environment template
 cp .env.example .env.local
 
-# Start Supabase locally (optional)
-supabase start
-
-# Run development server
-pnpm dev
+# Start development server
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000)
 
 ### Environment Variables
 
-| Variable                        | Description                    | Required |
-| ------------------------------- | ------------------------------ | -------- |
-| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase project URL           | Yes      |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key              | Yes      |
-| `SUPABASE_SERVICE_ROLE_KEY`     | Service role key (server-only) | Yes      |
-| `RAZORPAY_KEY_ID`               | Razorpay key ID                | Yes      |
-| `RAZORPAY_KEY_SECRET`           | Razorpay secret (server-only)  | Yes      |
-| `NEXT_PUBLIC_RAZORPAY_KEY_ID`   | Razorpay key ID (client)       | Yes      |
+| Variable                        | Description                    | Required      |
+| ------------------------------- | ------------------------------ | ------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase project URL           | Yes           |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key              | Yes           |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Service role key (server-only) | Yes           |
+| `RAZORPAY_KEY_ID`               | Razorpay key ID                | No (deferred) |
+| `RAZORPAY_KEY_SECRET`           | Razorpay secret (server-only)  | No (deferred) |
+| `NEXT_PUBLIC_RAZORPAY_KEY_ID`   | Razorpay key ID (client)       | No (deferred) |
+| `NEXT_PUBLIC_APP_URL`           | Public app URL                 | Yes           |
 
-See `.env.example` for complete list.
+See `.env.example` for the complete list.
 
 ---
 
@@ -175,172 +220,59 @@ See `.env.example` for complete list.
 
 ```bash
 # TypeScript check
-pnpm type-check
+npm run typecheck
 
 # Lint
-pnpm lint
+npm run lint
 
 # Unit tests (Vitest)
-pnpm test
+npm run test:unit
 
 # E2E tests (Playwright)
-pnpm test:e2e
+npm run test:e2e
 
-# All checks (CI pipeline)
-pnpm check:all
+# All tests
+npm test
 ```
 
-**Quality Gates** (must pass before merge):
-
-1. TypeScript strict mode - no errors
-2. ESLint - no errors
-3. Vitest - all tests pass
-4. Playwright - all E2E tests pass
+**Quality Gates** (must pass before merge): TypeScript strict, ESLint, Vitest, Playwright.
 
 ---
 
-## 📦 Deployment
+## 📋 Implementation Roadmap
 
-### Vercel (Production)
-
-1. Connect GitHub repository to Vercel
-2. Add environment variables in Vercel dashboard
-3. Deploy on push to `main`
-
-### Database Migrations
-
-```bash
-# Apply to production
-supabase db push --project-ref <prod-ref>
-
-# Or via Supabase Dashboard SQL Editor (run migrations 1-6 in order)
-```
-
----
-
-## 🌐 Multi-Language Support
-
-All user-facing text stored in database with three columns:
-
-- `*_en` - English
-- `*_te` - Telugu (తెలుగు)
-- `*_hi` - Hindi (हिंदी)
-
-Applied to:
-
-- Kit names, descriptions, occasions
-- Kit item names, units
-- Delivery slot names
-- Pincode area names
-- UI strings (via i18n)
-
----
-
-## 📦 Delivery Logic
-
-### Same-Day Cutoff
-
-- **2:00 PM IST (Asia/Kolkata)** - orders before cutoff eligible for same-day
-- Orders after cutoff → next eligible day
-
-### Delivery Slots
-
-| Slot      | Time          | Cutoff |
-| --------- | ------------- | ------ |
-| Morning   | 9:00 - 12:00  | 14:00  |
-| Afternoon | 12:00 - 15:00 | 14:00  |
-| Evening   | 15:00 - 18:00 | 14:00  |
-
-### Capacity Management
-
-- Default: 20 orders per slot per day
-- Atomic reservation via `reserve_delivery_slot()` RPC
-- 30-minute reservation expiry (configurable 5-120 min)
-- Automatic expiry cleanup on new reservation attempts
-
----
-
-## 💳 Payment Flow
-
-1. **Create Order** → Server creates order + reservation
-2. **Create Razorpay Order** → Server calls Razorpay API
-3. **Client Checkout** → Razorpay SDK handles payment UI
-4. **Webhook** → Razorpay calls `/api/webhooks/razorpay`
-5. **Verify Signature** → Server validates `X-Razorpay-Signature`
-6. **Idempotent Processing** → Check `payment_webhook_events.razorpay_event_id`
-7. **Confirm Reservation** → `confirm_reservation()` on success
-8. **Cancel Reservation** → `cancel_reservation()` on failure
-
----
-
-## 📋 Development Workflow
-
-### Branch Strategy
-
-- `main` - Production ready
-- Feature branches from `main`
-- PR required for all changes
-
-### Commit Convention
+The 10-phase roadmap is documented in [`docs/IMPLEMENTATION_ROADMAP.md`](docs/IMPLEMENTATION_ROADMAP.md).
 
 ```
-type(scope): description
-
-[optional body]
-
-[optional footer]
+Phase 3 (Design)
+  → Phase 4 (Customer Authentication)
+    → Phase 5 (Admin Dashboard)
+      → Phase 6 (Backend API & Order Lifecycle)
+        → Phase 7 (Cart, Checkout & Payment)
+          → Phase 8 (Notifications & Order Tracking)
+            → Phase 9 (Testing & Hardening)
+              → Phase 10 (Hyderabad Launch)
 ```
 
-Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`
-
-### Pre-Commit Checks
-
-```bash
-pnpm check:all  # Runs type-check, lint, test, test:e2e
-```
+Each phase must be completed and verified before the next begins. No implementation work starts until the corresponding design or specification is approved.
 
 ---
 
 ## 📚 Documentation
 
-| File                               | Description                            |
-| ---------------------------------- | -------------------------------------- |
-| `CLAUDE.md`                        | Project instructions for AI assistants |
-| `docs/PROJECT_SPEC.md`             | Detailed product specification         |
-| `docs/DEVELOPMENT_WORKFLOW.md`     | Development process guidelines         |
-| `supabase/migrations/*.sql`        | Database schema with comments          |
-| `MIGRATION_VERIFICATION_REPORT.md` | Phase 2 verification report            |
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feat/amazing-feature`)
-3. Make changes with tests
-4. Run `pnpm check:all`
-5. Submit PR with description
-
----
-
-## 📄 License
-
-Proprietary - PoojaStore project for Hyderabad market.
-
----
-
-## 👥 Team
-
-- **Backend/Database**: Supabase PostgreSQL with RLS
-- **Frontend**: Next.js App Router + Tailwind
-- **Payments**: Razorpay integration
-- **DevOps**: Vercel deployment
+| File                             | Description                                           |
+| -------------------------------- | ----------------------------------------------------- |
+| `CLAUDE.md`                      | Project instructions for AI assistants                |
+| `docs/PROJECT_SPEC.md`           | Original product specification (historical reference) |
+| `docs/DEVELOPMENT_WORKFLOW.md`   | Development process guidelines                        |
+| `docs/PRODUCT_REQUIREMENTS.md`   | Business requirements, personas, workflows, security  |
+| `docs/IMPLEMENTATION_ROADMAP.md` | 10-phase master implementation roadmap                |
+| `MIGRATION_EXECUTION_REPORT.md`  | Phase 2 execution and verification report             |
 
 ---
 
 ## 🔗 Links
 
 - **Repository**: https://github.com/sreekardev01/Poojastore-dev
-- **Supabase Dashboard**: https://supabase.com/dashboard/project/zrkyggiovwikicatblml
+- **Supabase Dashboard**: https://supabase.com/dashboard/project/zrkyggiovwikicatblml (development)
 - **Vercel Dashboard**: (configured on deploy)
-- **Razorpay Dashboard**: (configured per environment)
