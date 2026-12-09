@@ -4,20 +4,20 @@ A production-ready e-commerce platform for curated pooja kits, built for the Hyd
 
 ## Project Status
 
-| Phase | Area                                        | Status            |
-| ----- | ------------------------------------------- | ----------------- |
-| 1     | Frontend Foundation (homepage, kit pages)   | ✅ Complete       |
-| 2     | Database Foundation (6 Supabase migrations) | ✅ Complete       |
-| 3     | Design Direction & Visual Identity          | 📋 Planned – next |
-| 4     | Customer Authentication                     | 📋 Planned        |
-| 5     | Admin Dashboard                             | 📋 Planned        |
-| 6     | Backend API & Order Lifecycle               | 📋 Planned        |
-| 7     | Cart, Checkout & Payment                    | 📋 Planned        |
-| 8     | Notifications & Order Tracking              | 📋 Planned        |
-| 9     | Testing & Hardening                         | 📋 Planned        |
-| 10    | Hyderabad Launch                            | 📋 Planned        |
+| Phase | Area                                        | Status                        |
+| ----- | ------------------------------------------- | ----------------------------- |
+| 1     | Frontend Foundation (homepage, kit pages)   | ✅ Complete                   |
+| 2     | Database Foundation (6 Supabase migrations) | ✅ Complete                   |
+| 3     | Design Direction & Visual Identity          | ✍️ In review – draft proposal |
+| 4     | Customer Authentication                     | 📋 Planned                    |
+| 5     | Admin Dashboard                             | 📋 Planned                    |
+| 6     | Backend API & Order Lifecycle               | 📋 Planned                    |
+| 7     | Cart, Checkout & Payment                    | 📋 Planned                    |
+| 8     | Notifications & Order Tracking              | 📋 Planned                    |
+| 9     | Testing & Hardening                         | 📋 Planned                    |
+| 10    | Hyderabad Launch                            | 📋 Planned                    |
 
-> Phase 1 and Phase 2 are fully implemented. Phase 3 (design) is the next step — no backend development begins until the visual direction is approved.
+> Phase 1 and Phase 2 are fully implemented. Phase 3 (Design) has a **draft proposal in owner review** — no implementation work begins until the visual direction is approved. See `docs/marked-files/Phase_3_Design_Proposal.md` and the companion mockups in `docs/mockups/`.
 
 ---
 
@@ -269,6 +269,28 @@ Each phase must be completed and verified before the next begins. No implementat
 | `docs/IMPLEMENTATION_ROADMAP.md`                      | 10-phase master implementation roadmap                                                                         |
 | `docs/archive/PHASE_3_BACKEND_IMPLEMENTATION_PLAN.md` | Archived original Phase 3 backend plan (superseded; reference for API contracts, Zod schemas, security design) |
 | `MIGRATION_EXECUTION_REPORT.md`                       | Phase 2 execution and verification report                                                                      |
+| `docs/marked-files/`                                  | Curated, renamed copies of all project docs (phase- or content-named) — see listing below                      |
+
+### Curated doc copies (`docs/marked-files/`)
+
+Renamed snapshots of the project docs, organized by phase:
+
+| File                                              | Describes                                  |
+| ------------------------------------------------- | ------------------------------------------ |
+| `Project_Summary.md`                              | Project overview (this README)             |
+| `Project_Instructions.md`                         | AI project instructions (CLAUDE.md)        |
+| `Agent_Guide.md`                                  | Agent guide (AGENTS.md)                    |
+| `Project_Specification.md`                        | Original product specification             |
+| `Product_Requirements.md`                         | Business requirements, personas, workflows |
+| `Development_Workflow.md`                         | Development process guidelines             |
+| `Master_Roadmap_Future_Phases.md`                 | 10-phase master roadmap (Phases 3–10)      |
+| `Phase_2_Migration_Execution_Report.md`           | Phase 2 migration execution report         |
+| `Phase_2_Migration_Verification_Report.md`        | Phase 2 migration verification report      |
+| `Phase_3_Backend_Implementation_Plan.md`          | Phase 3 backend plan                       |
+| `Phase_3_Backend_Implementation_Plan_Archived.md` | Archived Phase 3 backend plan              |
+| `Phase_3_Design_Proposal.md`                      | Phase 3 design proposal (in review)        |
+
+> These are **copies** for convenient reading; the authoritative sources remain in `docs/` and the repo root.
 
 ---
 
