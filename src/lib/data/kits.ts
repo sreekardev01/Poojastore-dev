@@ -1,25 +1,22 @@
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-
-interface KitItem {
+export interface KitItem {
   name: string;
   quantity: number;
   unit: string;
 }
 
-interface Kit {
+export interface Kit {
   id: string;
   slug: string;
   name: string;
   description: string;
   occasion: string;
-  items: KitItem[];
   price: number;
   image: string;
+  items: KitItem[];
 }
 
-const kits: Record<string, Kit> = {
-  'daily-puja': {
+export const KITS: Kit[] = [
+  {
     id: '1',
     slug: 'daily-puja',
     name: 'Daily Puja Kit',
@@ -51,7 +48,7 @@ const kits: Record<string, Kit> = {
       { name: 'Bell (Ghungroo)', quantity: 1, unit: 'piece' },
     ],
   },
-  'satyanarayana-puja': {
+  {
     id: '2',
     slug: 'satyanarayana-puja',
     name: 'Satyanarayana Puja Kit',
@@ -86,7 +83,7 @@ const kits: Record<string, Kit> = {
       { name: 'Red V threads', quantity: 1, unit: 'packet' },
     ],
   },
-  'ganesh-chaturthi': {
+  {
     id: '3',
     slug: 'ganesh-chaturthi',
     name: 'Ganesh Chaturthi Kit',
@@ -119,7 +116,7 @@ const kits: Record<string, Kit> = {
       { name: 'Rice Flakes (Poha)', quantity: 250, unit: 'g' },
     ],
   },
-  'diwali-puja': {
+  {
     id: '4',
     slug: 'diwali-puja',
     name: 'Diwali Puja Kit',
@@ -156,116 +153,8 @@ const kits: Record<string, Kit> = {
       { name: 'Ghee for Diya', quantity: 100, unit: 'g' },
     ],
   },
-};
+];
 
-interface Params {
-  slug: string;
-}
-
-export async function generateStaticParams(): Promise<Params[]> {
-  return Object.keys(kits).map(slug => ({ slug }));
-}
-
-export default async function KitPage({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
-  const kit = kits[slug];
-
-  if (!kit) {
-    notFound();
-  }
-
-  const formatPrice = (price: number) => {
-    return `₹${price}`;
-  };
-
-  return (
-    <div className="min-h-screen bg-zinc-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <Link href="/" className="text-2xl font-bold text-red-700">
-            PoojaStore
-          </Link>
-          <Link
-            href="/checkout"
-            className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
-          >
-            Checkout
-          </Link>
-        </div>
-      </header>
-
-      {/* Kit Detail */}
-      <main className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Kit Image */}
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <div className="w-full h-64 bg-red-100 rounded-lg flex items-center justify-center">
-              <span className="text-red-600 font-semibold text-xl">{kit.name}</span>
-            </div>
-          </div>
-
-          {/* Kit Details */}
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <span className="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">
-              {kit.occasion}
-            </span>
-
-            <h1 className="text-3xl font-bold text-gray-900 mt-4">{kit.name}</h1>
-
-            <p className="text-gray-600 mt-2">{kit.description}</p>
-
-            <div className="mt-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                Items Included ({kit.items.length})
-              </h2>
-
-              <div className="space-y-3 max-h-96 overflow-y-auto">
-                {kit.items.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between py-2 border-b border-gray-100"
-                  >
-                    <div>
-                      <span className="text-gray-800 font-medium">{item.name}</span>
-                      <span className="text-gray-500 text-sm">
-                        {' '}
-                        - {item.quantity} {item.unit}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-lg font-semibold text-gray-700">Price</span>
-                <span className="text-2xl font-bold text-red-600">
-                  {formatPrice(kit.price)}
-                </span>
-              </div>
-            </div>
-
-            <Link
-              href="/checkout"
-              className="w-full mt-6 inline-block text-center py-3 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition-colors"
-            >
-              Buy Now
-            </Link>
-          </div>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-red-800 text-white py-8 px-4 mt-16">
-        <div className="container mx-auto text-center">
-          <p>&copy; 2026 PoojaStore. All rights reserved.</p>
-          <p className="text-sm text-red-200 mt-2">
-            Serving Hyderabad with devotion - 2 PM same-day cutoff
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
+export function getKitBySlug(slug: string): Kit | undefined {
+  return KITS.find(kit => kit.slug === slug);
 }
