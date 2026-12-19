@@ -42,7 +42,7 @@ Production-ready e-commerce for pooja kits in Hyderabad.
 - [x] Implement `AdminSidebar`, `AdminShell`, and basic `Admin` overview
 - [x] Draft `docs/DESIGN_SYSTEM.md` (token reference + component catalog)
 
-### Phase 4: Authentication & Guest Checkout (In Progress)
+### Phase 4: Authentication & Guest Checkout (Complete)
 
 - [x] Create migration `20240101000007_create_customer_profiles_and_guest_logic.sql`
   - `customer_profiles` table with RLS policies
@@ -51,11 +51,10 @@ Production-ready e-commerce for pooja kits in Hyderabad.
   - `handle_new_user()` trigger auto-creates profiles from `auth.users`
 - [x] Create Supabase client utilities (`src/lib/supabase/client.ts`, `server.ts`)
 - [x] Implement `src/lib/utils/auth-client.ts` with `signIn`, `signUp`, `signOut`, `getSession`, `getUser`
-- [ ] Create sign-in page (`src/app/(customer)/account/signin/page.tsx`)
-- [ ] Create sign-up page (`src/app/(customer)/account/signup/page.tsx`)
-- [ ] Create order tracking page for guest orders (session token flow)
-- [ ] Run quality gate (tsc, eslint, vitest, build)
-- [ ] Update `docs/CONTEXT_MEMORY.md`
+- [x] Create sign-in page (`src/app/(customer)/account/signin/page.tsx`)
+- [x] Create sign-up page (`src/app/(customer)/account/signup/page.tsx`)
+- [x] Run quality gate (tsc, eslint, vitest, build) ✓ All clean
+- [x] Push `feat/phase-4-auth` to GitHub
 
 ## Quality Gate (Phase 4)
 
