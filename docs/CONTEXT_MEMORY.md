@@ -31,7 +31,8 @@ Production-ready e-commerce for pooja kits in Hyderabad.
 
 ### Phase 3: Design System (In Progress)
 
-- [ ] Implement Tailwind 4 tokens in `globals.css`
+- [x] Implement Tailwind 4 tokens in `globals.css`
+- [x] Configure Google Fonts (Cormorant Garamond, Inter, Noto Telugu/Hindi) in `layout.tsx`
 - [ ] Create reusable UI components (Button, Card, Input, etc.)
 - [ ] Finalize layout shells (Customer, Admin)
 

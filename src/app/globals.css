@@ -1,26 +1,93 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  /* Brand Palette - Concept C: Contemporary Traditional */
+  --color-base: #f8f3e9;
+  --color-surface: #efe6d3;
+  --color-primary: #1f4e5f;
+  --color-primary-600: #153a47;
+  --color-accent: #d98a2b;
+  --color-accent-600: #b9701f;
+  --color-heritage: #a63a2e;
+  --color-ink: #221e1a;
+  --color-umber: #6c6156;
+
+  /* Semantic status colors */
+  --color-success: #3f7d4e;
+  --color-warning: #b9701f;
+  --color-error: #a63a2e;
+  --color-on-primary: #ffffff;
+  --color-on-accent: #1c1512;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+
+  /* Spacing Scale (4px base) */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Motion */
+  --ease-in-out-pooja: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-base);
+  --foreground: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Base link styles */
+a {
+  color: var(--color-primary);
+  text-decoration-thickness: 1px;
+  transition: color 200ms var(--ease-in-out-pooja);
+}
+
+a:hover {
+  color: var(--color-primary-600);
+}
+
+/* Layout utilities */
+.container-pooja {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
+}
+
+@media (min-width: 768px) {
+  .container-pooja {
+    padding-left: var(--spacing-8);
+    padding-right: var(--spacing-8);
+  }
 }
