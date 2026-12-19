@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoojaStore — Phase 3 Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="_mockup.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{display:block;background:#fff;border:1px solid var(--hairline);border-radius:var(--radius-lg);
+  padding:22px;box-shadow:var(--shadow-1);color:var(--color-ink)}
+.tile:hover{box-shadow:var(--shadow-2);transform:translateY(-2px);transition:.2s var(--ease)}
+.tile h3{font-family:var(--font-display);font-size:22px;margin:0 0 6px}
+.tile p{color:var(--color-umber);font-size:14px}
+.tile .tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--color-accent-600)}
+.admin-tile{background:#0F2530;border-color:#0F2530}
+.admin-tile h3,.admin-tile .tag{color:#fff}
+.admin-tile .tag{color:var(--color-accent)}
+.admin-tile p{color:#A9BCC3}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap row">
+    <div class="wordmark">Pooja<span>Store</span></div>
+    <span class="muted" style="font-size:14px">Phase 3 · design mockups</span>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap">
+    <h1>Design mockups</h1>
+    <p class="muted" style="margin:8px 0 8px">Recommended direction: <strong>Contemporary Traditional, tuned premium</strong>
+      (ivory/sand base · deep peacock-blue primary · marigold accent · temple-red for urgency ·
+      Cormorant Garamond headings + Inter body).</p>
+    <p class="muted" style="font-size:14px;margin-bottom:24px">These are layout &amp; colour studies for review,
+      not pixel-perfect production designs. Open any tile to view the page.</p>
+
+    <div class="grid">
+      <a class="tile" href="homepage.html"><span class="tag">Customer</span><h3>Homepage</h3><p>Hero, kit catalogue, trust strip, occasions.</p></a>
+      <a class="tile" href="catalogue.html"><span class="tag">Customer</span><h3>Kit catalogue</h3><p>Filters, sort, kit card grid.</p></a>
+      <a class="tile" href="kit-detail.html"><span class="tag">Customer</span><h3>Kit detail</h3><p>Delivery widget (pincode · date · slot), items table, CTAs.</p></a>
+      <a class="tile" href="auth.html"><span class="tag">Customer</span><h3>Sign in / Register</h3><p>Auth + guest path + forgot-password.</p></a>
+      <a class="tile" href="account.html"><span class="tag">Customer</span><h3>Account dashboard</h3><p>Overview, orders, history, language, claim-guest.</p></a>
+      <a class="tile admin-tile" href="admin-analytics.html"><span class="tag">Admin</span><h3>Overview &amp; analytics</h3><p>KPI tiles, trends, best-sellers, status mix.</p></a>
+      <a class="tile admin-tile" href="admin-orders.html"><span class="tag">Admin</span><h3>Orders management</h3><p>Filters, data table, inline status, bulk actions.</p></a>
+    </div>
+
+    <div style="margin-top:32px;padding:16px;background:var(--color-surface);border-radius:var(--radius-lg);font-size:14px;color:var(--color-umber)">
+      <strong style="color:var(--color-ink)">Note on the two identities.</strong>
+      Customer pages share the warm heritage system (ivory, peacock-blue, marigold, serif headings).
+      Admin uses a separate, calmer operator identity (dark slate sidebar, neutral base, no ornament)
+      that reuses the same type system.
+    </div>
+  </div>
+</main>
+</body>
+</html>

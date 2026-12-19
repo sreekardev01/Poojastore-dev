@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoojaStore — Admin · Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="_mockup.css">
+<style>
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filters input,.filters select{font-family:var(--font-body);padding:9px 12px;border:1px solid #d8cdb8;
+  border-radius:8px;font-size:14px}
+.filters input{flex:1;min-width:200px}
+.tblwrap{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius-lg);overflow:auto;box-shadow:var(--shadow-1)}
+.tblwrap table.data th{position:sticky;top:0;background:#fff;z-index:2}
+.tblwrap table.data tr:nth-child(even) td{background:#FCFAF5}
+.sel{display:inline-block;width:16px;height:16px;border:2px solid #d8cdb8;border-radius:4px;vertical-align:middle;margin-right:8px}
+.sel.on{background:var(--color-primary);border-color:var(--color-primary)}
+.act{font-size:13px;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<div class="admin">
+  <aside class="sidebar">
+    <div class="logo">Pooja<span>Store</span> · Admin</div>
+    <nav>
+      <a href="admin-analytics.html">📊 &nbsp; Overview &amp; Analytics</a>
+      <a class="active" href="#">📦 &nbsp; Orders</a>
+      <a href="#">👥 &nbsp; Customers</a>
+      <a href="#">🛍 &nbsp; Products &amp; Inventory</a>
+      <a href="#">🚚 &nbsp; Delivery</a>
+      <a href="#">💳 &nbsp; Payments</a>
+      <a href="#">📈 &nbsp; Reports</a>
+      <a href="#">⚙ &nbsp; Settings</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-top">
+      <h2 style="font-family:var(--font-body);font-size:20px;font-weight:700">Order Management</h2>
+      <div class="search"><input placeholder="Search by order no. or customer…" aria-label="Search orders"></div>
+      <button class="btn btn-primary" style="min-height:40px">Export CSV</button>
+    </div>
+
+    <div class="section" style="padding:20px 24px 40px">
+      <div class="filters">
+        <select aria-label="Order status"><option>All statuses</option><option>Pending payment</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option><option>Failed</option></select>
+        <select aria-label="Payment status"><option>All payment</option><option>Paid</option><option>Unpaid</option><option>Refunded</option></select>
+        <select aria-label="Slot"><option>All slots</option><option>Morning 9–12</option><option>Afternoon 12–3</option><option>Evening 3–6</option></select>
+        <input type="text" placeholder="Pincode…" aria-label="Filter by pincode">
+      </div>
+
+      <div class="tblwrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th><span class="sel" aria-hidden="true"></span></th>
+              <th>Order</th><th>Customer</th><th>Kit</th><th>Slot</th><th>Pincode</th>
+              <th class="num">Amount</th><th>Payment</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sel on" aria-hidden="true"></span></td>
+              <td class="tabnums">#PS-1048</td><td>Priya S.</td><td>Satyanarayana Vratam</td>
+              <td>Afternoon</td><td class="tabnums">500034</td><td class="num">₹3,299</td>
+              <td><span class="badge badge-success">Paid</span></td>
+              <td><select style="font-family:var(--font-body);font-size:13px;padding:6px 8px;border:1px solid #d8cdb8;border-radius:6px"><option>Confirmed</option><option>Pending payment</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></td>
+              <td class="act"><a href="#">View</a></td>
+            </tr>
+            <tr>
+              <td><span class="sel" aria-hidden="true"></span></td>
+              <td class="tabnums">#PS-1047</td><td>Ramesh V.</td><td>Daily Puja Kit</td>
+              <td>Morning</td><td class="tabnums">500081</td><td class="num">₹1,499</td>
+              <td><span class="badge badge-error">Failed</span></td>
+              <td><select style="font-family:var(--font-body);font-size:13px;padding:6px 8px;border:1px solid #d8cdb8;border-radius:6px"><option>Pending payment</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></td>
+              <td class="act"><a href="#">View</a></td>
+            </tr>
+            <tr>
+              <td><span class="sel" aria-hidden="true"></span></td>
+              <td class="tabnums">#PS-1046</td><td>Anjali M.</td><td>Diwali Puja</td>
+              <td>Evening</td><td class="tabnums">500071</td><td class="num">₹2,499</td>
+              <td><span class="badge badge-success">Paid</span></td>
+              <td><select style="font-family:var(--font-body);font-size:13px;padding:6px 8px;border:1px solid #d8cdb8;border-radius:6px"><option>Shipped</option><option>Confirmed</option><option>Delivered</option><option>Cancelled</option></select></td>
+              <td class="act"><a href="#">View</a></td>
+            </tr>
+            <tr>
+              <td><span class="sel" aria-hidden="true"></span></td>
+              <td class="tabnums">#PS-1045</td><td>Vikram T.</td><td>Ganesh Chaturthi</td>
+              <td>Afternoon</td><td class="tabnums">500032</td><td class="num">₹2,799</td>
+              <td><span class="badge badge-warning">Pending</span></td>
+              <td><select style="font-family:var(--font-body);font-size:13px;padding:6px 8px;border:1px solid #d8cdb8;border-radius:6px"><option>Pending payment</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></td>
+              <td class="act"><a href="#">View</a></td>
+            </tr>
+            <tr>
+              <td><span class="sel" aria-hidden="true"></span></td>
+              <td class="tabnums">#PS-1044</td><td>Sneha R.</td><td>Daily Puja Kit</td>
+              <td>Morning</td><td class="tabnums">500008</td><td class="num">₹1,499</td>
+              <td><span class="badge badge-success">Paid</span></td>
+              <td><select style="font-family:var(--font-body);font-size:13px;padding:6px 8px;border:1px solid #d8cdb8;border-radius:6px"><option>Delivered</option><option>Shipped</option><option>Cancelled</option></select></td>
+              <td class="act"><a href="#">View</a> · <a href="#">Print</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="muted" style="font-size:13px;margin-top:14px">Showing 5 of 184 orders · Page 1 / 37 &nbsp; <a href="#">Next →</a></p>
+
+      <div style="margin-top:24px">
+        <div class="card" style="padding:16px;display:flex;gap:20px;flex-wrap:wrap">
+          <div><div class="label" style="font-size:12px;color:var(--color-umber);letter-spacing:.04em">SELECTED</div><strong>1 order · ₹3,299</strong></div>
+          <button class="btn btn-ghost" style="min-height:40px">Mark shipped</button>
+          <button class="btn btn-ghost" style="min-height:40px">Print slips</button>
+          <button class="btn btn-danger" style="min-height:40px">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

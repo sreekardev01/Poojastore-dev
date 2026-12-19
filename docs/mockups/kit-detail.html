@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoojaStore — Daily Puja Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="_mockup.css">
+<style>
+.layout{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:start}
+.gallery{height:480px;background:linear-gradient(135deg,#f0e7d6,#e6dcc6);border-radius:var(--radius-lg);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:24px;color:var(--color-umber);
+  box-shadow:var(--shadow-1);border:1px solid var(--color-accent);outline:4px solid rgba(217,138,43,.15);outline-offset:4px}
+.buy{position:sticky;top:88px}
+.buy .card{padding:22px}
+.price{font-size:30px;font-weight:700;color:var(--color-primary);font-variant-numeric:tabular-nums}
+.stepper{display:inline-flex;align-items:center;border:1px solid #d8cdb8;border-radius:var(--radius-md);overflow:hidden}
+.stepper button{border:0;background:#fff;width:40px;height:40px;font-size:18px;cursor:pointer}
+.stepper span{width:44px;text-align:center;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{border:1px solid #d8cdb8;border-radius:var(--radius-md);padding:10px;text-align:center;cursor:pointer;background:#fff}
+.slot.sel{border-color:var(--color-primary);background:rgba(31,78,95,.06);box-shadow:0 0 0 2px var(--color-primary) inset}
+.slot .t{font-weight:700;font-size:14px}.slot .w{font-size:12px;color:var(--color-umber)}
+.slot.full{opacity:.45;cursor:not-allowed}
+.cutoff{font-size:13px;color:var(--color-warning);font-weight:600;margin:10px 0}
+.items{border-top:2px solid var(--color-accent)}
+.items td:first-child{font-weight:500}
+.qty{display:inline-block;min-width:32px;text-align:right}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.buy{position:static}.gallery{height:320px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap row">
+    <div class="wordmark">Pooja<span>Store</span></div>
+    <nav class="nav-links"><a href="#">Kits</a><a href="#">Occasions</a><a href="#">About</a></nav>
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Language"><button class="active">EN</button><button>తె</button><button>हि</button></div>
+      <a href="#" class="cart-ic" aria-label="Cart">🛒<sup>1</sup></a>
+      <a href="#" class="btn btn-ghost" style="min-height:38px">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap">
+    <p class="muted" style="font-size:14px"><a href="#">Home</a> / <a href="catalogue.html">Kits</a> / Daily Puja</p>
+    <div class="layout" style="margin-top:12px">
+      <div>
+        <div class="gallery" role="img" aria-label="Daily Puja Kit contents">Kit photo — daily puja essentials</div>
+      </div>
+
+      <aside class="buy">
+        <div class="card">
+          <div class="chip chip-accent">Daily worship</div>
+          <h1 style="font-size:34px;margin:10px 0 4px">Daily Puja Kit</h1>
+          <p class="muted" style="font-size:14px">Everything for your everyday home puja, at the traditional amounts — 14 items.</p>
+          <div class="price" style="margin:14px 0">₹1,499</div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <span style="font-size:14px;font-weight:600">Quantity</span>
+            <div class="stepper"><button aria-label="Decrease">−</button><span>1</span><button aria-label="Increase">+</button></div>
+          </div>
+
+          <label style="font-size:14px;font-weight:600;display:block;margin-bottom:6px">Delivery to pincode</label>
+          <div class="field" style="margin-bottom:8px">
+            <input inputmode="numeric" maxlength="6" placeholder="e.g. 500034" value="500034">
+            <span class="hint" style="color:var(--color-success);font-weight:600">✓ Serviceable — Madhapur zone</span>
+          </div>
+
+          <label style="font-size:14px;font-weight:600;display:block;margin-bottom:6px">Delivery date</label>
+          <input type="date" style="padding:12px;border:1px solid #d8cdb8;border-radius:8px;width:100%;font-family:var(--font-body);margin-bottom:10px">
+
+          <label style="font-size:14px;font-weight:600;display:block;margin-bottom:8px">Slot</label>
+          <div class="slots" role="radiogroup" aria-label="Delivery slot">
+            <div class="slot" role="radio" aria-checked="false"><div class="t">Morning</div><div class="w">9–12</div></div>
+            <div class="slot sel" role="radio" aria-checked="true"><div class="t">Afternoon</div><div class="w">12–3</div></div>
+            <div class="slot full" role="radio" aria-checked="false" aria-disabled="true"><div class="t">Evening</div><div class="w">3–6 · Full</div></div>
+          </div>
+          <p class="cutoff">⚠ After 2 PM order time, same-day delivery is no longer guaranteed.</p>
+
+          <div style="display:grid;gap:10px;margin-top:16px">
+            <a class="btn btn-accent" style="width:100%;justify-content:center">Add to cart</a>
+            <a class="btn btn-primary" style="width:100%;justify-content:center">Buy now</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="section" style="padding:48px 0">
+      <h2>What's in this kit</h2>
+      <p class="muted" style="margin:6px 0 20px">All items included, at the exact traditional quantities. Nothing to gather separately.</p>
+      <div class="card" style="overflow:hidden">
+        <table class="data items">
+          <thead><tr><th>Item</th><th class="num">Quantity</th><th>Unit</th></tr></thead>
+          <tbody>
+            <tr><td>Kumkumadiya (red sandalwood paste)</td><td class="num"><span class="qty">50</span></td><td>g</td></tr>
+            <tr><td>Deepam (cotton wick oil lamps)</td><td class="num"><span class="qty">2</span></td><td>pieces</td></tr>
+            <tr><td>Nabakala mix (nine offerings)</td><td class="num"><span class="qty">1</span></td><td>pack</td></tr>
+            <tr><td>Bilva leaves</td><td class="num"><span class="qty">21</span></td><td>leaves</td></tr>
+            <tr><td>Flowers (seasonal mix)</td><td class="num"><span class="qty">1</span></td><td>handful</td></tr>
+            <tr><td>Sandalwood (chandan) paste</td><td class="num"><span class="qty">30</span></td><td>g</td></tr>
+            <tr><td>Camphor</td><td class="num"><span class="qty">4</span></td><td>pieces</td></tr>
+            <tr><td>Agarbatti (incense sticks)</td><td class="num"><span class="qty">12</span></td><td>sticks</td></tr>
+            <tr><td>… and 6 more items</td><td class="num" colspan="2"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap" style="padding:24px 0;font-size:13px;color:#9FB4BC;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <span>© 2026 PoojaStore · English · తెలుగు · हिंदी</span><span><a href="#">Terms</a> · <a href="#">Privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>

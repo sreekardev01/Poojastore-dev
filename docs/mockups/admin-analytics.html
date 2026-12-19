@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoojaStore — Admin · Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="_mockup.css">
+<style>
+.chart{border:1px solid var(--hairline);border-radius:var(--radius-md);background:#fff;padding:16px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--color-umber);margin-top:10px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:middle}
+.att{display:flex;flex-direction:column;gap:10px}
+.att .row{display:flex;justify-content:space-between;padding:10px;border:1px solid var(--hairline);border-radius:8px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="admin">
+  <aside class="sidebar">
+    <div class="logo">Pooja<span>Store</span> · Admin</div>
+    <nav>
+      <a class="active" href="#">📊 &nbsp; Overview &amp; Analytics</a>
+      <a href="#">📦 &nbsp; Orders</a>
+      <a href="#">👥 &nbsp; Customers</a>
+      <a href="#">🛍 &nbsp; Products &amp; Inventory</a>
+      <a href="#">🚚 &nbsp; Delivery</a>
+      <a href="#">💳 &nbsp; Payments</a>
+      <a href="#">📈 &nbsp; Reports</a>
+      <a href="#">⚙ &nbsp; Settings</a>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-top">
+      <h2 style="font-family:var(--font-body);font-size:20px;font-weight:700">Overview</h2>
+      <div class="search"><input placeholder="Search orders, customers, pincodes…" aria-label="Global search"></div>
+      <select style="font-family:var(--font-body);padding:9px 12px;border:1px solid #d8cdb8;border-radius:8px" aria-label="Date range">
+        <option>Last 30 days</option><option>Today</option><option>This week</option><option>Custom…</option>
+      </select>
+    </div>
+
+    <div class="section" style="padding:20px 24px 40px">
+      <div class="kpis">
+        <div class="kpi"><div class="label">Total revenue</div><div class="val">₹2,48,100</div><div class="delta up">▲ 12.4% vs last 30d</div></div>
+        <div class="kpi"><div class="label">Orders</div><div class="val">184</div><div class="delta up">▲ 8%</div></div>
+        <div class="kpi"><div class="label">Pending</div><div class="val">23</div><div class="delta down">awaiting payment</div></div>
+        <div class="kpi"><div class="label">Completed</div><div class="val">141</div><div class="delta up">delivered</div></div>
+        <div class="kpi"><div class="label">Cancelled</div><div class="val">9</div><div class="delta down">4.9%</div></div>
+        <div class="kpi"><div class="label">Avg order value</div><div class="val">₹1,348</div><div class="delta up">▲ ₹52</div></div>
+      </div>
+
+      <div class="section" style="padding:24px 0 0">
+        <div class="grid2">
+          <div class="chart">
+            <h3 style="font-size:16px">Revenue trend · 30 days</h3>
+            <svg viewBox="0 0 560 180" width="100%" height="180" role="img" aria-label="Line chart of revenue over the last 30 days">
+              <line x1="40" y1="150" x2="540" y2="150" stroke="#e5dccb"/>
+              <line x1="40" y1="110" x2="540" y2="110" stroke="#f0e9dc"/>
+              <line x1="40" y1="70" x2="540" y2="70" stroke="#f0e9dc"/>
+              <line x1="40" y1="30" x2="540" y2="30" stroke="#f0e9dc"/>
+              <polyline fill="none" stroke="#1F4E5F" stroke-width="2.5"
+                points="40,120 110,104 180,110 250,80 320,86 390,58 460,44 540,36"/>
+              <circle cx="540" cy="36" r="4" fill="#D98A2B"/>
+            </svg>
+            <div class="legend"><span><i style="background:#1F4E5F"></i>Revenue (₹)</span></div>
+          </div>
+
+          <div class="chart">
+            <h3 style="font-size:16px">Needs attention</h3>
+            <div class="att" style="margin-top:12px">
+              <div class="row"><span>💳 Failed payments</span><span class="badge badge-error">6</span></div>
+              <div class="row"><span>🚚 Evening slot full — today</span><span class="badge badge-warning">0 left</span></div>
+              <div class="row"><span>📦 Low stock: Bilva leaves</span><span class="badge badge-warning">3 left</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:16px">
+          <div class="chart">
+            <h3 style="font-size:16px">Best-selling kits</h3>
+            <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+              <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>Daily Puja Kit</span><span class="tabnums">78</span></div><div style="background:#eee;border-radius:3px;height:10px"><div style="width:78%;background:#1F4E5F;height:10px;border-radius:3px"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>Satyanarayana Vratam</span><span class="tabnums">54</span></div><div style="background:#eee;border-radius:3px;height:10px"><div style="width:54%;background:#D98A2B;height:10px;border-radius:3px"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>Diwali Puja</span><span class="tabnums">33</span></div><div style="background:#eee;border-radius:3px;height:10px"><div style="width:33%;background:#3F7D4E;height:10px;border-radius:3px"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>Ganesh Chaturthi</span><span class="tabnums">19</span></div><div style="background:#eee;border-radius:3px;height:10px"><div style="width:19%;background:#A63A2E;height:10px;border-radius:3px"></div></div></div>
+            </div>
+          </div>
+
+          <div class="chart">
+            <h3 style="font-size:16px">Order status mix</h3>
+            <svg viewBox="0 0 200 200" width="200" height="200" style="margin:8px auto;display:block" role="img" aria-label="Donut chart of order statuses">
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#E5DDCB" stroke-width="26"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#3F7D4E" stroke-width="26"
+                stroke-dasharray="320 120" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#B9701F" stroke-width="26"
+                stroke-dasharray="54 386" stroke-dashoffset="-320" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#A63A2E" stroke-width="26"
+                stroke-dasharray="19 421" stroke-dashoffset="-374" transform="rotate(-90 100 100)"/>
+              <text x="100" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#221E1A">184</text>
+              <text x="100" y="116" text-anchor="middle" font-size="12" fill="#6C6156">orders</text>
+            </svg>
+            <div class="legend" style="justify-content:center">
+              <span><i style="background:#3F7D4E"></i>Completed</span>
+              <span><i style="background:#B9701F"></i>Pending</span>
+              <span><i style="background:#A63A2E"></i>Cancelled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

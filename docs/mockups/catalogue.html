@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoojaStore — Pooja Kits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="_mockup.css">
+<style>
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.filters button{border:1px solid #d8cdb8;background:#fff;font:500 14px var(--font-body);
+  padding:8px 16px;border-radius:var(--radius-full);color:var(--color-umber);cursor:pointer}
+.filters button.active{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.kits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kit .ph{height:230px;background:linear-gradient(135deg,#f0e7d6,#e6dcc6);border-radius:0}
+.kit .body{padding:16px}
+.kit h3{font-family:var(--font-display);font-size:22px}
+.kit .meta{font-size:13px;color:var(--color-umber);margin:4px 0 10px}
+.kit .price{font-weight:700;color:var(--color-primary);font-variant-numeric:tabular-nums}
+.kit .link{font-size:14px;font-weight:600}
+@media(max-width:820px){.kits{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap row">
+    <div class="wordmark">Pooja<span>Store</span></div>
+    <nav class="nav-links"><a href="#" class="active" style="color:var(--color-primary)">Kits</a><a href="#">Occasions</a><a href="#">About</a><a href="#">Contact</a></nav>
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="active">EN</button><button>తె</button><button>हि</button>
+      </div>
+      <a href="#" class="cart-ic" aria-label="Cart">🛒<sup>0</sup></a>
+      <a href="#" class="btn btn-ghost" style="min-height:38px">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap">
+    <p class="muted" style="font-size:14px"><a href="#">Home</a> / Kits</p>
+    <h1 style="margin-top:6px">Pooja Kits</h1>
+    <p class="muted" style="margin-top:6px">Four curated kits, each a complete named pooja with exact items and quantities.</p>
+
+    <div class="filters" role="group" aria-label="Filter by occasion">
+      <button class="active">All kits</button><button>Daily worship</button>
+      <button>Vratams</button><button>Festivals</button><button>Gifting</button>
+    </div>
+
+    <div class="toolbar">
+      <span class="muted" style="font-size:14px">4 kits</span>
+      <label style="font-size:14px">Sort <select style="font-family:var(--font-body)"><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option></select></label>
+    </div>
+
+    <div class="kits">
+      <article class="card kit"><a href="kit-detail.html"><div class="ph">Kit photo</div></a><div class="body">
+        <div class="chip chip-accent">Daily</div><h3 style="margin-top:8px">Daily Puja Kit</h3>
+        <p class="meta">14 items · everyday worship</p>
+        <div class="price">₹1,499</div>
+        <a class="link" href="kit-detail.html">View kit →</a></div></article>
+      <article class="card kit"><a href="kit-detail.html"><div class="ph">Kit photo</div></a><div class="body">
+        <div class="chip chip-accent">Vratam</div><h3 style="margin-top:8px">Satyanarayana Vratam</h3>
+        <p class="meta">32 items · 5-day vratam</p>
+        <div class="price">₹3,299</div>
+        <a class="link" href="kit-detail.html">View kit →</a></div></article>
+      <article class="card kit"><a href="kit-detail.html"><div class="ph">Kit photo</div></a><div class="body">
+        <div class="chip chip-accent">Festival</div><h3 style="margin-top:8px">Ganesh Chaturthi</h3>
+        <p class="meta">21 items · festival</p>
+        <div class="price">₹2,799</div>
+        <a class="link" href="kit-detail.html">View kit →</a></div></article>
+      <article class="card kit"><a href="kit-detail.html"><div class="ph">Kit photo</div></a><div class="body">
+        <div class="chip chip-accent">Festival</div><h3 style="margin-top:8px">Diwali Puja</h3>
+        <p class="meta">26 items · festival</p>
+        <div class="price">₹2,499</div>
+        <a class="link" href="kit-detail.html">View kit →</a></div></article>
+    </div>
+
+    <div style="margin-top:40px;text-align:center;color:var(--color-umber);font-size:14px">
+      Delivery only within serviceable Hyderabad pincodes · Check your pincode at checkout
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap" style="padding:24px 0;font-size:13px;color:#9FB4BC;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <span>© 2026 PoojaStore · English · తెలుగు · हिंदी</span><span><a href="#">Terms</a> · <a href="#">Privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>
