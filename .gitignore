@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local harness and test output
+/playwright-report/
+/test-results/
+.claude/
+settings.json

@@ -33,8 +33,19 @@ Production-ready e-commerce for pooja kits in Hyderabad.
 
 - [x] Implement Tailwind 4 tokens in `globals.css`
 - [x] Configure Google Fonts (Cormorant Garamond, Inter, Noto Telugu/Hindi) in `layout.tsx`
-- [ ] Create reusable UI components (Button, Card, Input, etc.)
+- [x] Create reusable UI components (Button, Card, Input, Badge, Modal, Toast, Skeleton, Tabs) in `src/components/ui/`
+  - `cn` helper: `src/lib/utils/cn.ts` (no clsx / tailwind-merge deps in package.json)
+  - Barrel export: `src/components/ui/index.ts`
+  - Component tests: `src/components/ui/ui-components.test.tsx` (10 cases)
+  - Shimmer animation added to `globals.css` (`skeleton-shimmer` keyframes + `prefers-reduced-motion` guard)
 - [ ] Finalize layout shells (Customer, Admin)
+- [ ] Draft `docs/DESIGN_SYSTEM.md`
+
+## Quality Gate (Phase 3 UI)
+
+- TypeScript (`npx tsc --noEmit`): clean
+- ESLint (`npx eslint src/components src/lib/utils`): clean
+- Vitest: 28 tests passing across 5 files
 
 ## Critical Decisions & Constraints
 
@@ -45,6 +56,7 @@ Production-ready e-commerce for pooja kits in Hyderabad.
 
 ## Next Steps
 
-1. Commit all untracked Phase 2/3 assets to GitHub.
-2. Build the Tailwind 4 design system layer.
-3. Move to Phase 4 (Authentication).
+1. Finalize customer + admin layout shells.
+2. Draft `docs/DESIGN_SYSTEM.md` (token reference + component catalog).
+3. Commit & push the Phase 3 UI component library to GitHub.
+4. Move to Phase 4 (Customer Authentication).
