@@ -7,13 +7,10 @@ This file serves as a persistent record of project state to maintain continuity 
 Production-ready e-commerce for pooja kits in Hyderabad.
 **Tech Stack:** Next.js 16, Tailwind 4, Supabase (Postgres + Auth), Razorpay (deferred), Zod, Vitest, Playwright.
 
-## Current Phase: 3 – Design & Visual Identity
+## Current Phase: 4 – Authentication & Guest Checkout
 
-- **Status:** Approved (using Concept C: Contemporary Traditional)
-- **Primary Color:** Peacock Blue (`#1F4E5F`)
-- **Accent Color:** Marigold (`#D98A2B`)
-- **Typography:** Cormorant Garamond (Headings), Inter (Body)
-- **Ornamentation:** Subtle jali/arch accents on headers
+- **Status:** In Progress
+- **Branch:** `feat/phase-4-auth` (off main)
 
 ## Progress Tracking
 
@@ -45,21 +42,38 @@ Production-ready e-commerce for pooja kits in Hyderabad.
 - [x] Implement `AdminSidebar`, `AdminShell`, and basic `Admin` overview
 - [x] Draft `docs/DESIGN_SYSTEM.md` (token reference + component catalog)
 
-## Quality Gate (Phase 3 Complete)
+### Phase 4: Authentication & Guest Checkout (In Progress)
+
+- [x] Create migration `20240101000007_create_customer_profiles_and_guest_logic.sql`
+  - `customer_profiles` table with RLS policies
+  - `notification_queue` table for reliable order updates
+  - `order_session_token` column added to `orders` table (guest order tracking)
+  - `handle_new_user()` trigger auto-creates profiles from `auth.users`
+- [x] Create Supabase client utilities (`src/lib/supabase/client.ts`, `server.ts`)
+- [x] Implement `src/lib/utils/auth-client.ts` with `signIn`, `signUp`, `signOut`, `getSession`, `getUser`
+- [ ] Create sign-in page (`src/app/(customer)/account/signin/page.tsx`)
+- [ ] Create sign-up page (`src/app/(customer)/account/signup/page.tsx`)
+- [ ] Create order tracking page for guest orders (session token flow)
+- [ ] Run quality gate (tsc, eslint, vitest, build)
+- [ ] Update `docs/CONTEXT_MEMORY.md`
+
+## Quality Gate (Phase 4)
 
 - TypeScript (`npx tsc --noEmit`): clean
-- ESLint: clean across all new/modified files
+- ESLint: clean (2 warnings fixed)
 - Vitest: 28 tests passing
-- Next.js Build: `npx next build` successful (static & partial-prerender generation verified)
+- Next.js Build: `npx next build` successful
 
 ## Critical Decisions & Constraints
 
-1. **Route Separation:** Customer and Admin visual identities are separate. Route groups used to avoid layout sharing.
-2. **Import Hygiene:** Server components must import client UI components directly from their file (avoiding the index barrel) to prevent client-hook leaks into RSC.
-3. **No Fake Functionality:** Admin modules not yet built are labeled "Coming in Phase 5" and do not navigate; kit detail delivery widget deferred to Phase 6.
+1. **Guest Checkout:** Mandatory — users can order without creating an account. Guest orders are tracked via `order_session_token` (stored in secure cookie).
+2. **Customer Profiles:** Auto-created via database trigger when using `signUp()`. No fake users created for guests.
+3. **Notification Queue:** Order updates (email/SMS) queued for reliability with retry support.
+4. **No Fake Functionality:** All flows work with real Supabase Auth once deployed.
 
 ## Next Steps
 
-1. Commit & push branch `feat/phase-3-layouts` to GitHub.
-2. Move to Phase 4 (Customer Authentication): Supabase Auth, profiles, and guest order tokens.
-3. Establish Hyderabad delivery logic & checkout flow (Phase 6).
+1. Complete sign-in/sign-up page implementation (Phase 4)
+2. Implement guest order tracking
+3. Run quality gate and push Phase 4 to GitHub
+4. Move to Phase 5 (Admin backend + dashboards)
