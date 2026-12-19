@@ -3,10 +3,17 @@
 import { useState } from 'react';
 import { Button, Input } from '@/components/ui';
 import { createSupabaseClient } from '@/lib/supabase/client';
+import {
+  orderTrackingSchema,
+  type OrderTrackingForm,
+} from '@/lib/validations/order-tracking';
+import { ZodError } from 'zod';
 
 export default function OrderTrackingPage() {
-  const [orderNumber, setOrderNumber] = useState('');
-  const [sessionToken, setSessionToken] = useState('');
+  const [form, setForm] = useState<OrderTrackingForm>({
+    orderNumber: '',
+    sessionToken: '',
+  });
   const [isLoading, setIsLoading] = useState(false);
   interface OrderDetails {
     order_number: string;
@@ -17,20 +24,34 @@ export default function OrderTrackingPage() {
 
   const [order, setOrder] = useState<OrderDetails | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [validationErrors, setValidationErrors] = useState<Partial<OrderTrackingForm>>(
+    {}
+  );
 
   const handleTrackOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
     setOrder(null);
+    setValidationErrors({});
+
+    try {
+      orderTrackingSchema.parse(form);
+    } catch (err) {
+      if (err instanceof ZodError) {
+        setValidationErrors(err.flatten().fieldErrors as Partial<OrderTrackingForm>);
+      }
+      setIsLoading(false);
+      return;
+    }
 
     const supabase = createSupabaseClient();
 
     const { data, error: fetchError } = await supabase
       .from('orders')
-      .select('*')
-      .eq('order_number', orderNumber)
-      .eq('order_session_token', sessionToken)
+      .select('order_number, order_status, total_paise, payment_status')
+      .eq('order_number', form.orderNumber)
+      .eq('order_session_token', form.sessionToken)
       .single();
 
     if (fetchError) {
@@ -52,14 +73,16 @@ export default function OrderTrackingPage() {
           <form onSubmit={handleTrackOrder} className="mt-8 space-y-6">
             <Input
               placeholder="Order Number (e.g., POJ-12345)"
-              value={orderNumber}
-              onChange={e => setOrderNumber(e.target.value)}
+              value={form.orderNumber}
+              onChange={e => setForm({ ...form, orderNumber: e.target.value })}
+              error={validationErrors.orderNumber}
               required
             />
             <Input
               placeholder="Session Token"
-              value={sessionToken}
-              onChange={e => setSessionToken(e.target.value)}
+              value={form.sessionToken}
+              onChange={e => setForm({ ...form, sessionToken: e.target.value })}
+              error={validationErrors.sessionToken}
               required
             />
             <Button type="submit" variant="primary" size="lg" isLoading={isLoading}>
